@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - Read a Link | JavaScript Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <style>
+        .nav-tabs {
+            padding: 0px 60px;
+        }
+
+        .nav-tabs .nav-link {
+            align-items: center;
+            color: #111111;
+            background-color: transparent;
+            border-color: transparent;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: #0b3954;
+            background-color: #e3f2fd;
+            border-color: #bbdefb #bbdefb transparent;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #ffffff;
+            background-color: #1d4ed8;
+            border-color: #1d4ed8 #1d4ed8 transparent;
+            box-shadow: 0 -2px 10px rgba(29, 78, 216, 0.25);
+        }
+
+        .lab-main {
+            padding: 48px 60px;
+        }
+
+        .link-card {
+            max-width: 540px;
+            margin: 0 auto;
+            text-align: center;
+            border-radius: 16px;
+        }
+
+        #href-output {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d4ed8;
+            word-break: break-all;
+            min-height: 28px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav nav-tabs">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="01-counter.html">01-Click counter</a>
+        <a class="nav-link" href="02-multiples.html">02-Sum of multiples</a>
+        <a class="nav-link" href="03-name-form.html">03-Name form</a>
+        <a class="nav-link active" aria-current="page" href="04-link-href.html">04-Read a link</a>
+        <a class="nav-link" href="05-calculator.html">05-Full calculator</a>
+        <a class="nav-link" href="06-grade.html">06-Grade</a>
+        <a class="nav-link" href="07-triangle.html">07-Star triangle</a>
+        <a class="nav-link" href="08-print.html">08-Print the page</a>
+        <a class="nav-link" href="09-day-time.html">09-Day and time</a>
+        <a class="nav-link" href="10-array.html">10-array</a>
+    </nav>
+
+    <main class="lab-main">
+        <div class="card shadow-sm link-card p-4">
+            <h1 class="h4 mb-2">Exercise 04: Read a Link's href</h1>
+            <p class="text-secondary small mb-3">Click the button below to read the href attribute of the link.</p>
+
+            <div class="mb-3">
+                <a id="target-link" href="http://act.edu.et/"
+                    target="_blank" rel="noopener noreferrer" class="link-primary fw-medium">
+                    American College of Technology (ACT)
+                </a>
+            </div>
+
+            <button type="button" id="read-href-btn" class="btn btn-primary mx-auto px-4 mb-3">Read href</button>
+
+            <div id="href-output"></div>
+        </div>
+    </main>
+
+    <script>
+        const targetLink = document.getElementById('target-link');
+        const readHrefBtn = document.getElementById('read-href-btn');
+        const hrefOutput = document.getElementById('href-output');
+
+        readHrefBtn.addEventListener('click', () => {
+            const hrefValue = targetLink.getAttribute('href');
+            hrefOutput.textContent = `href: ${hrefValue}`;
+        });
+    </script>
+</body>
+
+</html>
