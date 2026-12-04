@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - Full Calculator | JavaScript Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <style>
+        .nav-tabs {
+            padding: 0px 60px;
+        }
+
+        .nav-tabs .nav-link {
+            align-items: center;
+            color: #111111;
+            background-color: transparent;
+            border-color: transparent;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: #0b3954;
+            background-color: #e3f2fd;
+            border-color: #bbdefb #bbdefb transparent;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #ffffff;
+            background-color: #1d4ed8;
+            border-color: #1d4ed8 #1d4ed8 transparent;
+            box-shadow: 0 -2px 10px rgba(29, 78, 216, 0.25);
+        }
+
+        .lab-main {
+            padding: 40px 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .calc-box {
+            width: 300px;
+            background: #0f172a;
+            border-radius: 26px;
+            padding: 16px;
+        }
+
+        .calc-display {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            text-align: right;
+            color: #f8fafc;
+        }
+
+        .calc-sub {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            min-height: 20px;
+        }
+
+        .calc-main-val {
+            font-size: 2rem;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .key {
+            height: 50px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        .key-zero {
+            grid-column: span 2;
+        }
+
+        .key-op {
+            background: #eab308;
+            color: #0f172a;
+        }
+
+        .key-eq {
+            background: #10b981;
+            color: #0f172a;
+        }
+
+        .key-util {
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav nav-tabs">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="01-counter.html">01-Click counter</a>
+        <a class="nav-link" href="02-multiples.html">02-Sum of multiples</a>
+        <a class="nav-link" href="03-name-form.html">03-Name form</a>
+        <a class="nav-link" href="04-link-href.html">04-Read a link</a>
+        <a class="nav-link active" aria-current="page" href="05-calculator.html">05-Full calculator</a>
+        <a class="nav-link" href="06-grade.html">06-Grade</a>
+        <a class="nav-link" href="07-triangle.html">07-Star triangle</a>
+        <a class="nav-link" href="08-print.html">08-Print the page</a>
+        <a class="nav-link" href="09-day-time.html">09-Day and time</a>
+        <a class="nav-link" href="10-array.html">10-array</a>
+    </nav>
+
+    <main class="lab-main">
+        <div class="calc-box">
+            <div class="calc-display">
+                <div id="sub-display" class="calc-sub"></div>
+                <div id="main-display" class="calc-main-val">0</div>
+            </div>
+
+            <div class="keypad">
+                <button type="button" class="key key-util" onclick="clearCalc()">C</button>
+                <button type="button" class="key key-util" onclick="backspace()">&#9003;</button>
+                <button type="button" class="key key-op" onclick="setOperator('%')">%</button>
+                <button type="button" class="key key-op" onclick="setOperator('÷')">&divide;</button>
+
+                <button type="button" class="key" onclick="addDigit('7')">7</button>
+                <button type="button" class="key" onclick="addDigit('8')">8</button>
+                <button type="button" class="key" onclick="addDigit('9')">9</button>
+                <button type="button" class="key key-op" onclick="setOperator('×')">&times;</button>
+
+                <button type="button" class="key" onclick="addDigit('4')">4</button>
+                <button type="button" class="key" onclick="addDigit('5')">5</button>
+                <button type="button" class="key" onclick="addDigit('6')">6</button>
+                <button type="button" class="key key-op" onclick="setOperator('-')">&minus;</button>
+
+                <button type="button" class="key" onclick="addDigit('1')">1</button>
+                <button type="button" class="key" onclick="addDigit('2')">2</button>
+                <button type="button" class="key" onclick="addDigit('3')">3</button>
+                <button type="button" class="key key-op" onclick="setOperator('+')">&plus;</button>
+
+                <button type="button" class="key key-zero" onclick="addDigit('0')">0</button>
+                <button type="button" class="key" onclick="addDot()">.</button>
+                <button type="button" class="key key-eq" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const subDisplay = document.getElementById('sub-display');
+        const mainDisplay = document.getElementById('main-display');
+
+        let firstNum = '';
+        let operator = '';
+        let secondNum = '';
+        let current = '0';
+        let resetNext = false;
+
+        function render() {
+            mainDisplay.textContent = current;
+            if (current === 'Error') {
+                subDisplay.textContent = '';
+            } else if (firstNum && operator) {
+                subDisplay.textContent = `${firstNum} ${operator} ${secondNum}`.trim();
+            } else {
+                subDisplay.textContent = '';
+            }
+        }
+
+        function clearCalc() {
+            firstNum = '';
+            operator = '';
+            secondNum = '';
+            current = '0';
+            resetNext = false;
+            render();
+        }
+
+        function addDigit(d) {
+            if (current === 'Error' || resetNext) {
+                current = d;
+                resetNext = false;
+            } else {
+                current = current === '0' ? d : current + d;
+            }
+            if (operator) secondNum = current;
+            render();
+        }
+
+        function addDot() {
+            if (current === 'Error' || resetNext) {
+                current = '0.';
+                resetNext = false;
+            } else if (!current.includes('.')) {
+                current += '.';
+            }
+            if (operator) secondNum = current;
+            render();
+        }
+
+        function backspace() {
+            if (current === 'Error' || resetNext) return;
+            current = current.length > 1 ? current.slice(0, -1) : '0';
+            if (operator) secondNum = current;
+            render();
+        }
+
+        function setOperator(op) {
+            if (current === 'Error') return;
+            if (firstNum && operator && secondNum && !resetNext) {
+                calculate();
+                if (current === 'Error') return;
+            }
+            firstNum = current;
+            operator = op;
+            secondNum = '';
+            resetNext = true;
+            render();
+        }
+
+        function calculate() {
+            if (firstNum === '' || !operator) return;
+            const a = Number(firstNum);
+            const b = Number(secondNum || current);
+            let ans;
+
+            switch (operator) {
+                case '+': ans = a + b; break;
+                case '-': ans = a - b; break;
+                case '×': ans = a * b; break;
+                case '÷': ans = b === 0 ? 'Error' : a / b; break;
+                case '%': ans = b === 0 ? 'Error' : a % b; break;
+                default: ans = 'Error';
+            }
+
+            if (ans === 'Error' || !Number.isFinite(ans)) {
+                current = 'Error';
+                firstNum = '';
+                operator = '';
+                secondNum = '';
+                resetNext = true;
+                render();
+                return;
+            }
+
+            subDisplay.textContent = `${firstNum} ${operator} ${secondNum || current}`;
+            current = String(Number(ans.toPrecision(12)));
+            mainDisplay.textContent = current;
+            firstNum = '';
+            operator = '';
+            secondNum = '';
+            resetNext = true;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') addDigit(e.key);
+            else if (e.key === '.') addDot();
+            else if (e.key === '+') setOperator('+');
+            else if (e.key === '-') setOperator('-');
+            else if (e.key === '*') setOperator('×');
+            else if (e.key === '/') { e.preventDefault(); setOperator('÷'); }
+            else if (e.key === '%') setOperator('%');
+            else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); calculate(); }
+            else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
+            else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') clearCalc();
+        });
+    </script>
+</body>
+
+</html>
